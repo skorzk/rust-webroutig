@@ -23,7 +23,7 @@ pub async fn run() {
         .unwrap();
 
     // Menampilkan alamat server ke terminal.
-    println!("Server  : http://127.0.0.1:6767\nBerhenti: Ctrl+Q");
+    println!("Server  : http://127.0.0.1:6767\nBerhenti: Ctrl+C");
 
     // Menjalankan HTTP server menggunakan Axum.
     // listener digunakan untuk menerima koneksi TCP.
@@ -34,4 +34,4 @@ pub async fn run() {
     axum::serve(listener, app)
         .await
         .unwrap();
-}
+};
