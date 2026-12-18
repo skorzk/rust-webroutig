@@ -10,6 +10,10 @@ mod routes;
 // Modul ini bertanggung jawab menjalankan HTTP server.
 mod server;
 
+// Mendeklarasikan modul templates
+// Modul ini menjadi penghubung Html dan handler rust
+mod templates;
+
 // Macro dari Tokio untuk menyediakan asynchronous runtime.
 // Dengan ini, fungsi main dapat menggunakan async dan .await.
 #[tokio::main]

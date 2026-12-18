@@ -1,7 +1,10 @@
-// handler untuk halaman about
-pub async fn me() -> &'static str{
+// Import fungsi render lagi
+use crate::templates::render;
 
-    // response halaman about
-    "Nama  : skorzk\nAlamat: Krapyak-Tahunan-Jepara\nHobi  : Main game, Nonton anime"
+// handler untuk halaman about
+pub async fn me() -> axum::response::Html<String>{
+
+    // Menampilkan template about
+    render("about")
 
 }

@@ -1,10 +1,9 @@
-    // Mendefinisikan fungsi handler untuk halaman utama.
-// pub membuat fungsi ini dapat diakses dari modul lain.
-// async menandakan bahwa fungsi ini bersifat asynchronous.
-// -> &'static str berarti fungsi mengembalikan referensi string
-// dengan lifetime static.
-pub async fn home() -> &'static str {
+// import fungsi  render
+use crate::templates::render;
 
-    // Mengembalikan teks sebagai HTTP response.
-    "Hello, Rust Web!"
+// Handler halaman utama
+pub async fn home() -> axum::response::Html<String> {
+
+    // Menampilkan template home
+    render("home")
 }
