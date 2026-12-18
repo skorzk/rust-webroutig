@@ -1,9 +1,10 @@
 // Mengambil fungsi get untuk membuat HTTP GET route.
 // Mengambil Router untuk mengatur routing aplikasi.
-use axum::{routing::get, Router};
+use axum::{Router, routing::get};
 
-// Mengimpor fungsi home dari modul handlers.
+// Mengimpor fungsi dari modul handlers.
 use crate::handlers::home::home;
+use crate::handlers::about::me;
 
 // Membuat fungsi untuk menghasilkan konfigurasi router.
 // -> Router berarti fungsi mengembalikan objek Router.
@@ -16,4 +17,5 @@ pub fn create_routes() -> Router {
         // Ketika URL / menerima HTTP GET,
         // Axum akan menjalankan fungsi home.
         .route("/", get(home))
+        .route("/about", get(me))
 }

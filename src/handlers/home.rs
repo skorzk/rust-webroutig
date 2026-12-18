@@ -1,4 +1,4 @@
-// Mendefinisikan fungsi handler untuk halaman utama.
+    // Mendefinisikan fungsi handler untuk halaman utama.
 // pub membuat fungsi ini dapat diakses dari modul lain.
 // async menandakan bahwa fungsi ini bersifat asynchronous.
 // -> &'static str berarti fungsi mengembalikan referensi string
