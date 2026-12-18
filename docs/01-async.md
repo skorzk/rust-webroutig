@@ -20,33 +20,25 @@ Dengan pendekatan asynchronous, server tidak harus diam menunggu Request A seles
 
 Ilustrasi synchronous
 
-A
-
-5 detik
-
-B
-
-2 detik
-
-C
-
-1 detik
+flowchart TD
+    A["Task A (5 detik)"] --> B["Task B (2 detik)"]
+    B --> C["Task C (1 detik)"]
+    C --> D["Total: 8 detik"]
 
 Total ilustrasi: 8 detik, jika dijalankan berurutan.
 
 Ilustrasi asynchronous
 
-A
+flowchart TD
+    A["Task A (5 detik)"]
+    B["Task B (2 detik)"]
+    C["Task C (1 detik)"]
 
-5 detik
+    A --> D["Menunggu semua task selesai"]
+    B --> D
+    C --> D
 
-B
-
-2 detik
-
-C
-
-1 detik
+    D --> E["Total: sekitar 5 detik"]
 
 Ketiganya bisa saling tumpang tindih. Durasi idealnya sekitar 5 detik.
 
