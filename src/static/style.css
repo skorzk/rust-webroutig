@@ -1,0 +1,33 @@
+/* Mengatur tampilan seluruh halaman */
+body {
+    background-color: #111318;
+    color: #ffffff;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Mengatur navigasi */
+nav {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    background-color: #20242c;
+    border-radius: 12px;
+}
+
+/* Mengatur link navigasi */
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Mengatur efek ketika link disentuh */
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* Mengatur judul */
+h1 {
+    color: #60a5fa;
+}

@@ -2,6 +2,9 @@
 // Mengambil Router untuk mengatur routing aplikasi.
 use axum::{Router, routing::get};
 
+// Mengambil ServeDir untuk menyajikan file statis.
+use tower_http::services::ServeDir;
+
 // Mengimpor fungsi dari modul handlers.
 use crate::handlers::home::home;
 use crate::handlers::about::me;
@@ -18,4 +21,7 @@ pub fn create_routes() -> Router {
         // Axum akan menjalankan fungsi home.
         .route("/", get(home))
         .route("/about", get(me))
+
+        // Menyajikan file dari folder static.
+        .nest_service("/static", ServeDir::new("static"))
 }
