@@ -1,0 +1,241 @@
+# Menambahkan Halaman Website dengan Axum
+
+## 1. Konsep Dasar
+
+Dalam Axum, halaman website direpresentasikan melalui **Route** dan **Handler**.
+
+- **Route**: Menentukan alamat URL dan HTTP method.
+- **Handler**: Fungsi yang dijalankan ketika route diakses.
+- **Router**: Mengatur seluruh route aplikasi.
+
+Contoh:
+
+```rust
+.route("/", get(home))
+```
+
+Artinya ketika pengguna mengakses `/` menggunakan HTTP GET, Axum akan menjalankan fungsi `home`.
+
+## 2. Struktur Proyek
+
+Untuk menjaga kode tetap modular, kita bisa memisahkan route dan handler ke dalam file berbeda.
+
+```text
+src/
+├── main.rs
+├── server.rs
+├── routes.rs
+└── handlers/
+    ├── mod.rs
+    ├── home.rs
+    └── angka.rs
+```
+
+## 3. Membuat Handler
+
+Handler merupakan fungsi yang menangani HTTP request dan menghasilkan HTTP response.
+
+Contoh `handlers/home.rs`:
+
+```rust
+// Membuat handler untuk halaman utama.
+// async menandakan fungsi asynchronous.
+// -> &'static str menentukan tipe nilai yang dikembalikan.
+pub async fn home() -> &'static str {
+
+    // Mengembalikan teks sebagai HTTP response.
+    "Hello, Rust Web!"
+}
+```
+
+Contoh `handlers/angka.rs`:
+
+```rust
+// Mengambil Path extractor dari Axum.
+use axum::extract::Path;
+
+// Membuat handler untuk menerima parameter angka dari URL.
+pub async fn angka(Path(angka): Path<u32>) -> String {
+
+    // Membuat response menggunakan nilai angka.
+    format!("Kamu input angka {}", angka)
+}
+```
+
+## 4. Mendaftarkan Modul Handler
+
+File `handlers/mod.rs` digunakan untuk mendaftarkan modul yang tersedia.
+
+```rust
+// Mendaftarkan handler halaman utama.
+pub mod home;
+
+// Mendaftarkan handler angka.
+pub mod angka;
+```
+
+## 5. Menambahkan Route
+
+File `routes.rs` bertugas menghubungkan URL dengan handler.
+
+```rust
+// Mengambil get dan Router dari Axum.
+use axum::{routing::get, Router};
+
+// Mengimpor handler halaman utama.
+use crate::handlers::home::home;
+
+// Mengimpor handler angka.
+use crate::handlers::angka::angka;
+
+// Membuat konfigurasi router.
+pub fn create_routes() -> Router {
+
+    // Membuat router baru.
+    Router::new()
+
+        // Menghubungkan GET / dengan handler home.
+        .route("/", get(home))
+
+        // Menghubungkan GET /angka/{angka} dengan handler angka.
+        .route("/angka/{angka}", get(angka))
+}
+```
+
+## 6. Menjalankan Server
+
+File `server.rs` bertanggung jawab menjalankan HTTP server.
+
+```rust
+// Mengambil TCP listener dari Tokio.
+use tokio::net::TcpListener;
+
+// Mengimpor fungsi pembuat router.
+use crate::routes::create_routes;
+
+// Membuat fungsi untuk menjalankan server.
+pub async fn run() {
+
+    // Membuat router aplikasi.
+    let app = create_routes();
+
+    // Membuka TCP listener pada localhost port 6767.
+    let listener = TcpListener::bind("127.0.0.1:6767")
+        .await
+        .unwrap();
+
+    // Menampilkan alamat server.
+    println!("Server berjalan di http://127.0.0.1:6767");
+
+    // Menjalankan HTTP server.
+    axum::serve(listener, app)
+        .await
+        .unwrap();
+}
+```
+
+## 7. Entry Point
+
+File `main.rs` merupakan titik awal program.
+
+```rust
+// Mendeklarasikan modul aplikasi.
+mod handlers;
+mod routes;
+mod server;
+
+// Menyediakan asynchronous runtime dari Tokio.
+#[tokio::main]
+async fn main() {
+
+    // Menjalankan HTTP server.
+    server::run().await;
+}
+```
+
+## 8. Cara Menambahkan Halaman Baru
+
+Misalnya ingin membuat halaman `/tentang`.
+
+### Langkah 1: Membuat handler
+
+Buat file `handlers/tentang.rs`.
+
+```rust
+// Handler untuk halaman tentang.
+pub async fn tentang() -> &'static str {
+
+    // Response halaman tentang.
+    "Ini adalah halaman tentang."
+}
+```
+
+### Langkah 2: Mendaftarkan modul
+
+Tambahkan pada `handlers/mod.rs`.
+
+```rust
+pub mod home;
+pub mod angka;
+pub mod tentang;
+```
+
+### Langkah 3: Mengimpor handler
+
+Tambahkan pada `routes.rs`.
+
+```rust
+use crate::handlers::tentang::tentang;
+```
+
+### Langkah 4: Mendaftarkan route
+
+Tambahkan pada fungsi `create_routes()`.
+
+```rust
+.route("/tentang", get(tentang))
+```
+
+Sekarang halaman `/tentang` sudah tersedia.
+
+## 9. Mengakses Halaman
+
+Jalankan server:
+
+```bash
+cargo run
+```
+
+Kemudian akses melalui browser:
+
+| URL | Hasil |
+|---|---|
+| `http://127.0.0.1:6767/` | Hello, Rust Web! |
+| `http://127.0.0.1:6767/angka/123` | Kamu input angka 123 |
+| `http://127.0.0.1:6767/tentang` | Ini adalah halaman tentang. |
+
+## 10. Ringkasan Syntax
+
+| Syntax | Fungsi |
+|---|---|
+| `mod` | Mendeklarasikan modul |
+| `pub` | Membuat item dapat diakses dari luar modul |
+| `use` | Mengimpor item |
+| `crate::` | Mengakses modul dari root crate |
+| `Router::new()` | Membuat router baru |
+| `.route()` | Mendaftarkan route |
+| `get()` | Menentukan HTTP GET |
+| `async fn` | Mendeklarasikan fungsi asynchronous |
+| `Path<T>` | Mengambil parameter dari URL |
+| `format!()` | Membuat String dengan interpolasi |
+| `.await` | Menunggu operasi asynchronous |
+
+## 11. Hal yang Perlu Diingat
+
+- Setiap halaman tidak harus memiliki file HTML tersendiri jika hanya mengembalikan teks.
+- Handler dan route memiliki tanggung jawab berbeda.
+- `routes.rs` menjadi pusat pendaftaran URL.
+- `handlers/` menjadi tempat menyimpan logika penanganan request.
+- Menambahkan halaman baru tidak mengharuskan perubahan pada `main.rs` atau `server.rs`.
+
+**Inti konsep:** Untuk menambahkan halaman baru, buat handler, daftarkan modul, impor handler, lalu hubungkan dengan route di `routes.rs`.
